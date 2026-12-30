@@ -1,0 +1,556 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090710">
+<title>NØX — Descubrí tu noche</title>
+<meta name="description" content="Descubrí bares, discotecas, eventos y promociones. Tu noche empieza en NØX.">
+
+<style>
+:root {
+  --bg: #090710;
+  --panel: #14101f;
+  --purple: #b66cff;
+  --pink: #ff4fa3;
+  --muted: #a49bad;
+  --line: rgba(255,255,255,.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 5%;
+  background: rgba(9,7,16,.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-size: 27px;
+  font-weight: 950;
+  letter-spacing: 5px;
+  color: #fff;
+}
+.logo span { color: var(--purple); }
+.nav-link {
+  color: #d4c9df;
+  font-size: 13px;
+}
+.nav-cta, .primary {
+  background: linear-gradient(110deg,#a54fff,#ed55b7);
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: 800;
+  box-shadow: 0 5px 28px #a54fff26;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 68px 6% 52px;
+  background:
+    radial-gradient(ellipse at 90% 10%,#7029a744,transparent 42%),
+    radial-gradient(ellipse at 0% 80%,#e62c8540,transparent 42%),
+    linear-gradient(150deg,#171023,#090710 72%);
+}
+.hero:after {
+  content: "NØX";
+  position: absolute;
+  right: -25px;
+  bottom: -60px;
+  font-size: clamp(130px,29vw,360px);
+  font-weight: 1000;
+  letter-spacing: -15px;
+  color: #ffffff04;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 950px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #b66cff55;
+  background: #b66cff12;
+  color: #d8b2ff;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+h1 {
+  max-width: 720px;
+  font-size: clamp(42px,9vw,82px);
+  line-height: .99;
+  letter-spacing: -3px;
+  margin: 25px 0 18px;
+}
+h1 em {
+  font-style: normal;
+  color: var(--purple);
+}
+.hero p {
+  max-width: 470px;
+  color: #b9afc6;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+}
+.secondary {
+  background: #ffffff08;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  padding: 12px 17px;
+  color: white;
+  font-weight: 700;
+}
+.stats {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.stat strong { display: block; font-size: 19px; }
+.stat small { color: var(--muted); font-size: 11px; }
+
+main {
+  max-width: 1100px;
+  padding: 0 20px 55px;
+  margin: auto;
+}
+.section { padding-top: 42px; }
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.kicker {
+  font-size: 10px;
+  color: var(--purple);
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+h2 {
+  font-size: clamp(23px,5vw,32px);
+  margin: 8px 0;
+  letter-spacing: -.7px;
+}
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+.search-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 6px 13px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.search-box span { font-size: 20px; }
+.search-box input {
+  background: transparent;
+  color: white;
+  border: 0;
+  outline: 0;
+  padding: 10px 0;
+  width: 100%;
+  min-width: 0;
+}
+.search-box input::placeholder { color: #867c91; }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.filter {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  color: #d2c7dc;
+  background: #15111f;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.filter.active {
+  background: #b66cff20;
+  color: #dfbdff;
+  border-color: var(--purple);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(150deg,#1c152a,#100d18);
+  transition: transform .2s,border-color .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #b66cff70;
+}
+.art {
+  min-height: 130px;
+  aspect-ratio: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.art:before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: .65;
+  background: var(--glow,#9d4dff);
+}
+.art .emoji {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(45px,9vw,72px);
+  filter: drop-shadow(0 8px 22px #0008);
+}
+.art .art-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  background: #090710b8;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 900;
+}
+.art .art-no {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 45px;
+  font-weight: 1000;
+  color: #ffffff15;
+}
+.card-body { padding: 15px; }
+.card-type {
+  color: #c99bff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+}
+.card h3 { margin: 7px 0; font-size: 17px; }
+.card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 13px;
+}
+.card-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 10px;
+  color: #c5b5d4;
+}
+.card-foot button {
+  border: 0;
+  background: #b66cff1c;
+  color: #d9b6ff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.empty {
+  display: none;
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+}
+.banner {
+  margin-top: 48px;
+  padding: 30px 23px;
+  border-radius: 20px;
+  border: 1px solid #b66cff40;
+  background:
+    radial-gradient(ellipse at right,#9e47df33,transparent 60%),
+    #151020;
+}
+.banner h2 { max-width: 500px; }
+.banner p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.banner button { margin-top: 10px; }
+footer {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 27px 15px;
+  color: #8e829b;
+  font-size: 11px;
+  line-height: 2;
+}
+footer strong { color: #d3a5ff; letter-spacing: 3px; }
+
+@media(min-width:760px) {
+  .hero { padding-top: 95px; padding-bottom: 75px; }
+  .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .art { aspect-ratio: .95; }
+}
+@media(max-width:390px) {
+  nav { padding: 13px 12px; }
+  .logo { font-size: 22px; letter-spacing: 3px; }
+  .nav-link { display: none; }
+  main { padding-left: 14px; padding-right: 14px; }
+  .grid { gap: 9px; }
+  .card-body { padding: 11px; }
+  .card h3 { font-size: 15px; }
+  .card-foot { align-items: start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">N<span>Ø</span>X<span>.</span></a>
+  <a class="nav-link" href="#explorar">EXPLORAR</a>
+  <a class="nav-link" href="#eventos">EVENTOS</a>
+  <a href="#explorar" class="nav-cta">Descubrir ↗</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">✦ TU NOCHE EMPIEZA ACÁ</span>
+    <h1>No sigas la noche.<br><em>Vivila.</em></h1>
+    <p>
+      Los mejores lugares, las fiestas que no te querés perder
+      y experiencias que empiezan con un plan.
+      Todo en un solo lugar.
+    </p>
+    <div class="hero-actions">
+      <a href="#explorar" class="primary">Explorar lugares ↗</a>
+      <a href="#eventos" class="secondary">Descubrir eventos</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>01</strong><small>UNA NUEVA FORMA DE SALIR</small></div>
+      <div class="stat"><strong>∞</strong><small>NOCHES POR DESCUBRIR</small></div>
+      <div class="stat"><strong>PY</strong><small>HECHO PARA NUESTRA NOCHE</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section" id="explorar">
+  <div class="section-top">
+    <div>
+      <div class="kicker">TU PRÓXIMO PLAN</div>
+      <h2>Encontrá tu lugar.</h2>
+      <p class="sub">¿Qué ambiente estás buscando esta noche?</p>
+    </div>
+  </div>
+
+  <label class="search-box">
+    <span>⌕</span>
+    <input id="search" type="search"
+      placeholder="Buscá bares, fiestas, discotecas..."
+      aria-label="Buscar lugares">
+  </label>
+
+  <div class="filters" aria-label="Filtrar lugares">
+    <button class="filter active" data-filter="todos">✦ Todo</button>
+    <button class="filter" data-filter="bar">🍸 Bares</button>
+    <button class="filter" data-filter="discoteca">🎧 Discotecas</button>
+    <button class="filter" data-filter="evento">⚡ Eventos</button>
+  </div>
+
+  <div class="grid" id="cards">
+    <article class="card" data-type="bar">
+      <div class="art" style="--glow:#a94cff;background:linear-gradient(140deg,#482267,#171020)">
+        <span class="art-label">PARA DISFRUTAR</span>
+        <span class="emoji">🍸</span>
+        <span class="art-no">01</span>
+      </div>
+      <div class="card-body">
+        <span class="card-type">B A R</span>
+        <h3>Tu próximo bar</h3>
+        <p>Tragos, buena música y un ambiente para compartir.</p>
+        <div class="card-foot">
+          <span>📍 Asunción · Próximamente</span>
+          <button class="detail">Ver más ↗</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-type="discoteca">
+      <div class="art" style="--glow:#fa388e;background:linear-gradient(140deg,#612044,#171020)">
+        <span class="art-label">MODO FIESTA</span>
+        <span class="emoji">🎧</span>
+        <span class="art-no">02</span>
+      </div>
+      <div class="card-body">
+        <span class="card-type">DISCOTECA</span>
+        <h3>La próxima pista</h3>
+        <p>Luces, DJs y una noche para salir de la rutina.</p>
+        <div class="card-foot">
+          <span>📍 Asunción · Próximamente</span>
+          <button class="detail">Ver más ↗</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-type="evento">
+      <div class="art" style="--glow:#e6a22d;background:linear-gradient(140deg,#61411b,#171020)">
+        <span class="art-label">PLAN DIFERENTE</span>
+        <span class="emoji">⚡</span>
+        <span class="art-no">03</span>
+      </div>
+      <div class="card-body">
+        <span class="card-type">EVENTOS</span>
+        <h3>La noche especial</h3>
+        <p>Encontrá fiestas, encuentros y experiencias nuevas.</p>
+        <div class="card-foot">
+          <span>📍 Asunción · Próximamente</span>
+          <button class="detail">Ver más ↗</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-type="bar">
+      <div class="art" style="--glow:#35b9bd;background:linear-gradient(140deg,#15484c,#171020)">
+        <span class="art-label">BUEN AMBIENTE</span>
+        <span class="emoji">🥂</span>
+        <span class="art-no">04</span>
+      </div>
+      <div class="card-body">
+        <span class="card-type">PROMOCIONES</span>
+        <h3>Un brindis más</h3>
+        <p>Un espacio para descubrir ofertas y próximos planes.</p>
+        <div class="card-foot">
+          <span>📍 Asunción · Próximamente</span>
+          <button class="detail">Ver más ↗</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" id="empty">
+    <div style="font-size:35px">🔎</div>
+    <h3>No encontramos ese plan</h3>
+    <p>Probá con otra palabra o categoría.</p>
+  </div>
+</section>
+
+<section class="banner" id="eventos">
+  <div class="kicker">ESTO RECIÉN EMPIEZA</div>
+  <h2>La noche tiene otro nivel.</h2>
+  <p>
+    NØX está construyendo una nueva manera de descubrir
+    lugares, enterarte de eventos y encontrar tu próximo plan.
+    Muy pronto, más experiencias en un solo espacio.
+  </p>
+  <button class="primary" id="exploreMore">Quiero explorar ↗</button>
+</section>
+
+</main>
+
+<footer>
+  <strong>NØX</strong><br>
+  TU NOCHE, TU LUGAR. 🥀<br>
+  © 2026 NØX · Una nueva forma de vivir la noche.
+</footer>
+
+<script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.card')];
+const filters = [...document.querySelectorAll('.filter')];
+const empty = document.getElementById('empty');
+let activeFilter = 'todos';
+
+function updateCards() {
+  const query = search.value.trim().toLocaleLowerCase();
+  let count = 0;
+
+  cards.forEach(card => {
+    const matchesText = card.innerText.toLocaleLowerCase().includes(query);
+    const matchesType = activeFilter === 'todos' ||
+                        card.dataset.type === activeFilter;
+    const show = matchesText && matchesType;
+    card.style.display = show ? '' : 'none';
+    if (show) count++;
+  });
+
+  empty.style.display = count ? 'none' : 'block';
+}
+
+search.addEventListener('input', updateCards);
+
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    activeFilter = button.dataset.filter;
+    filters.forEach(item =>
+      item.classList.toggle('active', item === button)
+    );
+    updateCards();
+  });
+});
+
+document.querySelectorAll('.detail').forEach(button => {
+  button.addEventListener('click', () => {
+    alert('Este espacio estará disponible cuando agreguemos locales reales a NØX.');
+  });
+});
+
+document.getElementById('exploreMore').addEventListener('click', () => {
+  document.getElementById('explorar').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
